@@ -11,48 +11,117 @@
     <header>
       <p class="brand">Frozera</p>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective 1 December 2026</p>
+      <p class="meta">Effective 2 December 2026</p>
     </header>
     <main>
       <h2>1. Overview</h2>
-      <p>Frozera is a personal freezer meal record-keeping app for iPhone. This Privacy Policy explains what information the app handles and how it is stored. Frozera does not operate a backend account server for your meal data.</p>
+      <p>Frozera is a personal freezer meal record-keeping app for iPhone. This Privacy Policy describes what information the app handles, where it stays, and the exact in-app paths that can create, use, or delete that information. Frozera does not operate a backend account server for your meal data and does not sync freezer records to our own cloud.</p>
 
       <h2>2. Where Your Data Lives</h2>
-      <p>Meal batches, freezer slot aliases, movement logs, portion counts, attached photos, Glints wallet balances, and related local settings are stored in the app sandbox on your device (Application Support and related on-device storage). Frozera does not upload this content to our own servers. There is no cloud sync feature in the current product.</p>
-      <p>Uninstalling Frozera, resetting the device without a backup, using Clear Data, or using Delete Account will permanently remove local records from this installation. Exporting an archive from the Summary tab is the way to keep a readable copy outside the app.</p>
-
-      <h2>3. Account and Session</h2>
-      <p>Sign-in is a local one-tap session. Frozera does not use Sign in with Apple, email/password accounts, or third-party social login. A local account identity is kept on device so you can resume after Log Out.</p>
+      <p>The following stay in the app sandbox on this device (Application Support and related on-device storage) unless you export them yourself:</p>
       <ul>
-        <li><strong>Log Out</strong> returns you to the one-tap login screen. Freezer records remain on the device until you Clear Data or Delete Account.</li>
-        <li><strong>Clear Data</strong> wipes local freezer records and media on this device and returns you to one-tap login.</li>
-        <li><strong>Delete Account</strong> wipes local freezer records, media, Glints, and the local session identity on this device.</li>
+        <li>Meal batch labels, units, prepared dates, notes, lifecycle (Draft / Active / Archived), and revision metadata</li>
+        <li>Freezer slot aliases, optional slot notes, and archive state for empty historical slots</li>
+        <li>Portion movement events (Fill, Take, Move, Discard), quantities, and from/to slot references</li>
+        <li>Reference photos copied into the local media folder after Take Photo or Choose Photos</li>
+        <li>Local Glints wallet balance, starter Glints flag, and purchase ledger entries for verified StoreKit transactions</li>
+        <li>Local one-tap session identity and, if you allow notifications, the device push token string</li>
+      </ul>
+      <p>Frozera does not upload this content to our servers. There is no cloud sync feature in the current product. Seeded demo batches and sample photos shipped with the app are local examples only; they are not networked social content.</p>
+
+      <h2>3. Account and Session Paths</h2>
+      <p>Sign-in is a local one-tap session. Frozera does not use Sign in with Apple, email/password accounts, or third-party social login.</p>
+      <ul>
+        <li><strong>Login path.</strong> Launch Screen (system) → login screen → check “I agree to the Privacy Policy and User Agreement” → tap <strong>One-Tap Login</strong> → main tabs (Batches, Summary, Slots, Settings).</li>
+        <li><strong>Legal links on login.</strong> Tap <strong>Privacy Policy</strong> or <strong>User Agreement</strong> → system browser (Safari) opens the GitHub Pages HTTPS pages. The app does not load legal pages in WKWebView.</li>
+        <li><strong>Log Out path.</strong> Settings → Account → <strong>Log Out</strong> → confirm → return to one-tap login. Freezer records, photos, and Glints remain on the device.</li>
+        <li><strong>Clear Data path.</strong> Settings → Account → <strong>Clear Data</strong> → confirm → local freezer records and media are wiped → return to one-tap login.</li>
+        <li><strong>Delete Account path.</strong> Settings → Account → <strong>Delete Account</strong> → confirm → local freezer records, media, Glints wallet data, push token, and local session identity are wiped on this device.</li>
       </ul>
 
-      <h2>4. Permissions</h2>
-      <p>Frozera requests access only when you use a feature that needs it, or after you reach the main tabs following one-tap login:</p>
+      <h2>4. Feature Paths That Create or Change Local Records</h2>
+      <h3>4.1 Batches tab</h3>
       <ul>
-        <li><strong>Camera.</strong> When you tap Take Photo and continue past the in-app explanation, iOS may show the system camera permission prompt so you can attach a still photo of a meal container or location reference to a local record. Capture is photo-only.</li>
-        <li><strong>Photo library.</strong> When you tap Choose Photos, iOS may show the system Photos permission prompt so you can pick an existing image and copy it into the local meal batch record on this device.</li>
-        <li><strong>Microphone and speech recognition.</strong> When you tap Speak Note and confirm spending Glints (if required), iOS may show the system microphone and speech recognition prompts so you can dictate a meal batch or freezer slot note. Typing always remains available.</li>
-        <li><strong>Notifications.</strong> After you enter the main interface, iOS may show the system notification prompt. If you allow notifications, Frozera registers for remote notifications and stores the device token locally on this device.</li>
+        <li><strong>New Batch.</strong> Batches → <strong>New Batch</strong> → enter meal label, unit, optional prepared date, optional quantity, target slot, notes, optional photos → <strong>Save Draft</strong> (free) or <strong>Save Active · 3</strong>.</li>
+        <li><strong>Save Active spend path.</strong> Tap <strong>Save Active · 3</strong> → system confirmation dialog → <strong>Use 3 Glints &amp; Keep</strong> deducts 3 Glints and saves Active; <strong>Don’t Use Glints</strong> saves Draft instead; <strong>Cancel</strong> leaves the form unchanged. Insufficient balance falls back to Draft.</li>
+        <li><strong>Activate draft path.</strong> Batches → draft card → <strong>Save Active · 3</strong> → same confirmation dialog and Glints rules as above.</li>
+        <li><strong>Portion paths.</strong> Active batch card → <strong>Take 1</strong>, <strong>Move</strong>, or <strong>Fill +</strong> (or detail sheets for custom quantity / Discard). Events append locally with slot references. Draft batches stay at 0 stock until Save Active and a Fill.</li>
+        <li><strong>Compartment filter path.</strong> Batches → Compartments strip → <strong>All Slots</strong> or a named slot. Selecting a slot shows only batches with stock in that slot; All Slots shows the full filtered inventory.</li>
+        <li><strong>Archive / delete batch path.</strong> Batch details → Archive (balances preserved) or Delete → confirmation sheet → batch, related events, and unreferenced local photos are removed from this device.</li>
       </ul>
-      <p>Frozera does not request App Tracking Transparency (IDFA) permission in the current product.</p>
+      <h3>4.2 Summary tab</h3>
+      <ul>
+        <li>Summary shows unit-grouped balances (never cross-sums mixed units), portion flow, a photo index of sandbox images, and the event ledger.</li>
+        <li><strong>Export path.</strong> Summary → <strong>Export</strong> → choose whether to include slot aliases, notes, and photos → <strong>Open System Share Sheet</strong>. If photos are included → confirmation dialog for <strong>12 Glints</strong> → Use &amp; Keep deducts and continues; Don’t Use exports without photos; Cancel stays on the sheet. The share sheet can send a temporary archive to Files, Mail, AirDrop, or other system targets you choose. Once shared outside Frozera, copies are outside our control.</li>
+      </ul>
+      <h3>4.3 Slots tab</h3>
+      <ul>
+        <li><strong>Add Slot path.</strong> Slots → <strong>Add Slot</strong> → alias + optional note (Speak Note available) → Save Slot. Data stays local.</li>
+        <li><strong>Remove Slot path.</strong> Slots → <strong>Remove</strong>. If the slot still has remaining portions, removal is refused until you Move / Take / Discard stock to 0. Empty slots with history are archived so past events remain readable; unused empty slots may be deleted locally.</li>
+      </ul>
+      <h3>4.4 Settings</h3>
+      <ul>
+        <li><strong>Wallet path.</strong> Settings → wallet → tap a Frost pack → Apple’s StoreKit payment sheet → after a verified purchase, Glints are credited to the local ledger. There is no Restore Purchases control for these consumables.</li>
+        <li><strong>Local Guide path.</strong> Settings → <strong>Local Guide</strong> → on-device SwiftUI guide sheet. No network load and no WKWebView.</li>
+        <li><strong>Support / legal path.</strong> Settings → <strong>Privacy Policy</strong>, <strong>User Agreement</strong>, or <strong>Support</strong> → system browser opens the public GitHub Pages HTTPS site.</li>
+      </ul>
 
-      <h2>5. In-App Purchases and Glints</h2>
-      <p>Optional consumable Frost packs are sold through Apple In-App Purchase (StoreKit). Apple processes payment. Glints are recorded in a local wallet ledger on your device after a verified purchase. Consumable Glints are not restored like non-consumable or subscription entitlements. Refunds are handled by Apple under Apple’s policies.</p>
-      <p>Some features spend Glints only after an in-app confirmation (for example Save Active, Speak Note, or exporting photos). Purchase receipts and payment details are handled by Apple; Frozera does not receive your full payment card number.</p>
+      <h2>5. Permissions — Exact Request Paths</h2>
+      <p>Frozera does not request camera, photos, microphone, or speech access on launch, on the login screen, or merely by opening a tab. Each permission is tied to a button path below. Denying a permission does not block typed notes or other free paths listed with it.</p>
 
-      <h2>6. Analytics, Advertising, and Third Parties</h2>
-      <p>Frozera does not embed analytics SDKs, advertising networks, or remote crash-reporting SDKs that transmit your meal records. Opening this Privacy Policy or the User Agreement uses the system browser to load these public pages.</p>
+      <h3>5.1 Camera</h3>
+      <ul>
+        <li><strong>Path.</strong> Batches → <strong>New Batch</strong> → <strong>Take Photo</strong> → optional in-app Camera Access note → <strong>Continue</strong> → system camera permission (if not determined) → system camera UI for a still image only.</li>
+        <li><strong>Purpose.</strong> Attach a meal-container or location reference photo to a local batch record.</li>
+        <li><strong>Not used for.</strong> Video capture. The camera picker is photo-only so microphone is not requested by this path.</li>
+        <li><strong>If denied.</strong> Open Settings from the in-app hint, or use Choose Photos / typed records instead.</li>
+      </ul>
 
-      <h2>7. Children</h2>
+      <h3>5.2 Photo library</h3>
+      <ul>
+        <li><strong>Path.</strong> Batches → <strong>New Batch</strong> → <strong>Choose Photos</strong> → system Photos authorization (if not determined) → system photo picker → selected images are copied into the app sandbox.</li>
+        <li><strong>Purpose.</strong> Import existing still images as local batch attachments (up to nine per batch).</li>
+        <li><strong>If denied.</strong> Open Settings from the in-app hint, or use Take Photo / text-only save instead.</li>
+      </ul>
+
+      <h3>5.3 Microphone and speech recognition</h3>
+      <ul>
+        <li><strong>Path A.</strong> New Batch note field → <strong>Speak Note · 1</strong> → confirmation dialog → <strong>Use 1 Glints &amp; Keep</strong> (first paid use in that form) → system Microphone prompt (if needed) → system Speech Recognition prompt (if needed) → dictation → <strong>Stop Speaking</strong>.</li>
+        <li><strong>Path B.</strong> Slots → <strong>Add Slot</strong> → optional note → same <strong>Speak Note · 1</strong> path.</li>
+        <li><strong>Purpose.</strong> Dictate a meal-batch or freezer-slot note into local text. Transcript stays on device in the note field.</li>
+        <li><strong>If you choose Don’t Use Glints, Cancel, or deny mic/speech.</strong> Typing remains available; no dictation starts.</li>
+      </ul>
+
+      <h3>5.4 Notifications</h3>
+      <ul>
+        <li><strong>Path.</strong> After One-Tap Login reaches the main tab shell, iOS may show the system notification authorization prompt. If allowed, the app registers for remote notifications and stores the device token locally.</li>
+        <li><strong>Purpose.</strong> Enable Apple push delivery capability for this installation. Meal batch content is not uploaded as part of this registration.</li>
+        <li><strong>If denied.</strong> The app continues without push. You can change the choice later in iOS Settings.</li>
+      </ul>
+
+      <h3>5.5 Not requested</h3>
+      <p>Frozera does not request App Tracking Transparency and does not collect IDFA in the current product. Frozera does not request Contacts, Location, Motion, Health, or Bluetooth access.</p>
+
+      <h2>6. In-App Purchases and Glints</h2>
+      <p>Optional consumable Frost packs (<code>com.frozera.frost1</code> … <code>com.frozera.frost8</code>) are sold through Apple In-App Purchase (StoreKit 2). Apple processes payment with your Apple ID. Glints are credited to the on-device wallet only after a verified purchase. Consumable Glints are not restored like non-consumable or subscription entitlements. Refunds are handled by Apple under Apple’s policies. Frozera does not receive your full payment card number.</p>
+      <p>Spend paths that deduct local Glints only after a confirmation dialog:</p>
+      <ul>
+        <li><strong>Save Active · 3</strong> — New Batch or draft card → confirm Use 3 Glints &amp; Keep</li>
+        <li><strong>Speak Note · 1</strong> — note field → confirm Use 1 Glints &amp; Keep (before mic/speech)</li>
+        <li><strong>Photo export · 12</strong> — Summary → Export with photos included → confirm Use 12 Glints &amp; Keep</li>
+      </ul>
+      <p>A local starter Glints grant may be created once on first wallet setup; it is not an Apple product. Clear Data, Delete Account, or uninstall removes remaining local Glints on that installation.</p>
+
+      <h2>7. Analytics, Advertising, and Third Parties</h2>
+      <p>Frozera does not embed analytics SDKs, advertising networks, or remote crash-reporting SDKs that transmit your meal records. Opening Privacy Policy, User Agreement, or Support uses the system browser to load public GitHub Pages. Apple processes In-App Purchases under Apple’s terms. No third-party AI services receive your notes, photos, or speech transcripts.</p>
+
+      <h2>8. Children</h2>
       <p>Frozera is not directed at children under 13. Do not use the app to store personal information about children if you are not permitted to do so.</p>
 
-      <h2>8. Contact</h2>
-      <p>For privacy questions about Frozera, contact us through in-app Support or email 910818179@qq.com. Please export your archive before uninstalling if you need a copy of local data.</p>
+      <h2>9. Contact</h2>
+      <p>For privacy questions about Frozera, use in-app Support (Settings → Support, opens the legal site in Safari) or email 910818179@qq.com. Please export an archive from Summary before uninstalling if you need a readable copy of local data.</p>
 
-      <h2>9. Changes</h2>
+      <h2>10. Changes</h2>
       <p>We may update this Privacy Policy when the product changes. The Effective date at the top will be revised when material updates are published on this page.</p>
     </main>
     <footer>
